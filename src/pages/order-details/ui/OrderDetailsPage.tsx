@@ -11,6 +11,11 @@ import {
 } from '@/entities/order';
 
 import { DemoScenario } from '@/features/demo-scenario';
+import { Header } from '@/widgets/header';
+
+import { Badge } from '@/shared/ui/badge';
+import { Card } from '@/shared/ui/card';
+import { ProgressBar } from '@/shared/ui/progress-bar';
 import { formatMoney } from '@/shared/lib/format';
 
 import styles from './OrderDetailsPage.module.scss';
@@ -25,37 +30,43 @@ export function OrderDetailsPage() {
   const currentStage = getCurrentStage(order.stage);
 
   return (
-    <main className={styles.page}>
-      <div className={styles.container}>
-        <header className={styles.heading}>
-          <p className={styles.eyebrow}>Кабинет покупателя</p>
+    <>
+      <Header payerName={order.payer.name} />
 
-          <h1 className={styles.title}>Заявка №{order.number}</h1>
+      <main className={styles.page}>
+        <div className={styles.container}>
+          <div className={styles.heading}>
+            <p className={styles.eyebrow}>Информация о заявке</p>
 
-          <p className={styles.description}>
-            Информация о ходе обработки заявки, подобранных товарах и стоимости.
-          </p>
-        </header>
+            <h1 className={styles.title}>Заявка №{order.number}</h1>
 
-        <DemoScenario value={scenario} onChange={setScenario} />
+            <p className={styles.description}>
+              Отслеживайте ход обработки, стоимость и сроки отгрузки товаров.
+            </p>
+          </div>
 
-        {/* Временный блок проверки бизнес-логики */}
-        <section className={styles.debug}>
-          <p>Этап: {currentStage?.title}</p>
+          <DemoScenario value={scenario} onChange={setScenario} />
 
-          <p>Оплата: {PAYMENT_STATUS_LABELS[order.paymentStatus]}</p>
+          {/* Временный блок проверки UI-компонентов */}
+          <Card className={styles.debug}>
+            <Badge variant="info">{currentStage?.title}</Badge>
 
-          <p>
-            Подобрано: {progress.processedCount} из {progress.totalCount}
-          </p>
+            <Badge variant={order.paymentStatus === 'paid' ? 'success' : 'warning'}>
+              {PAYMENT_STATUS_LABELS[order.paymentStatus]}
+            </Badge>
 
-          <p>Прогресс: {progress.percentage}%</p>
+            <p>
+              Подобрано: {progress.processedCount} из {progress.totalCount}
+            </p>
 
-          <p>Стоимость: {progress.processedCount > 0 ? formatMoney(total) : 'Уточняется'}</p>
+            <ProgressBar value={progress.percentage} label="Прогресс подбора товаров" />
 
-          <p>{order.processingNote}</p>
-        </section>
-      </div>
-    </main>
+            <p>Стоимость: {progress.processedCount > 0 ? formatMoney(total) : 'Уточняется'}</p>
+
+            <p>{order.processingNote}</p>
+          </Card>
+        </div>
+      </main>
+    </>
   );
 }
