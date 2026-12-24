@@ -28,3 +28,9 @@ export {
 export type { DemoScenarioId, DemoScenarioOption, InvoiceAvailability } from './model/types';
 
 export { DEFAULT_SCENARIO, DEMO_SCENARIOS, createOrderScenario } from './model/scenarios';
+
+export type { StageStatus } from './model/types';
+
+export { STAGE_STATUS_LABELS } from './model/constants';
+
+export { getStageStatus, isBuyerActionRequired } from './model/selectors';

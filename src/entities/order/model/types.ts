@@ -77,3 +77,5 @@ export interface DemoScenarioOption {
   id: DemoScenarioId;
   label: string;
 }
+
+export type StageStatus = 'completed' | 'current' | 'upcoming';

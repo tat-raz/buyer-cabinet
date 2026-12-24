@@ -1,4 +1,4 @@
-import type { OrderStage, PaymentStatus, ItemStatus } from './types';
+import type { OrderStage, PaymentStatus, ItemStatus, StageStatus } from './types';
 
 interface OrderStageInfo {
   id: OrderStage;
@@ -42,4 +42,10 @@ export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
 export const ITEM_STATUS_LABELS: Record<ItemStatus, string> = {
   matched: 'Подобрано',
   pending: 'Ожидает подбора',
+};
+
+export const STAGE_STATUS_LABELS: Record<StageStatus, string> = {
+  completed: 'Завершено',
+  current: 'Текущий этап',
+  upcoming: 'Предстоит',
 };

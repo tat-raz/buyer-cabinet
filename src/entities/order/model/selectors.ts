@@ -1,6 +1,13 @@
 import { ORDER_STAGES } from './constants';
 
-import type { Order, OrderItem, OrderStage, MatchedOrderItem, PendingOrderItem } from './types';
+import type {
+  Order,
+  OrderItem,
+  OrderStage,
+  MatchedOrderItem,
+  PendingOrderItem,
+  StageStatus,
+} from './types';
 
 export function getMatchedItems(items: readonly OrderItem[]): MatchedOrderItem[] {
   return items.filter((item): item is MatchedOrderItem => item.status === 'matched');
@@ -47,4 +54,23 @@ export function getNextAction(order: Order): string {
 
 export function isOrderTotalFinal(order: Order): boolean {
   return order.items.length > 0 && order.items.every((item) => item.status === 'matched');
+}
+
+export function getStageStatus(stage: OrderStage, currentStage: OrderStage): StageStatus {
+  const stageIndex = getCurrentStageIndex(stage);
+  const currentIndex = getCurrentStageIndex(currentStage);
+
+  if (stageIndex < currentIndex) {
+    return 'completed';
+  }
+
+  if (stageIndex === currentIndex) {
+    return 'current';
+  }
+
+  return 'upcoming';
+}
+
+export function isBuyerActionRequired(order: Order): boolean {
+  return order.stage === 'invoice_issued' && order.paymentStatus === 'unpaid';
 }
