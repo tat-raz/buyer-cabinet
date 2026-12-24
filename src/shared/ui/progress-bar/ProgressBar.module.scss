@@ -16,3 +16,9 @@
 
   transition: width 350ms ease;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}
