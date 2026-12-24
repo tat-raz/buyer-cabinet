@@ -6,10 +6,11 @@ import { DemoScenario } from '@/features/demo-scenario';
 
 import { Header } from '@/widgets/header';
 import { OrderProgress } from '@/widgets/order-progress';
+import { OrderItems } from '@/widgets/order-items';
+import { OrderSummary } from '@/widgets/order-summary';
+import { PayerDetails } from '@/widgets/payer-details';
 
 import styles from './OrderDetailsPage.module.scss';
-
-import { OrderItems } from '@/widgets/order-items';
 
 export function OrderDetailsPage() {
   const [scenario, setScenario] = useState<DemoScenarioId>(DEFAULT_SCENARIO);
@@ -36,7 +37,17 @@ export function OrderDetailsPage() {
 
           <OrderProgress order={order} />
 
+          <div className={styles.detailsGrid}>
+            <OrderSummary order={order} />
+
+            <PayerDetails payer={order.payer} />
+          </div>
+
           <OrderItems items={order.items} />
+
+          <footer className={styles.footer}>
+            Демонстрационный кабинет покупателя. Все данные являются учебными.
+          </footer>
         </div>
       </main>
     </>
