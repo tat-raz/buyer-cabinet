@@ -1,0 +1,356 @@
+.card {
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+
+  padding: var(--space-6) var(--space-6) var(--space-4);
+}
+
+.heading {
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.titleIcon {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+}
+
+.description {
+  margin-top: var(--space-1);
+
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.totalCount {
+  flex-shrink: 0;
+
+  padding: var(--space-1) var(--space-3);
+
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  font-size: var(--font-size-xs);
+}
+
+.statistics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+
+  padding: 0 var(--space-6) var(--space-5);
+}
+
+// Desktop table
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+
+  font-size: var(--font-size-sm);
+  text-align: left;
+
+  thead {
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface-secondary);
+
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  th,
+  td {
+    padding: var(--space-4) var(--space-3);
+    vertical-align: top;
+
+    &:first-child {
+      padding-left: var(--space-6);
+    }
+
+    &:last-child {
+      padding-right: var(--space-6);
+    }
+  }
+
+  thead th {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--color-border);
+
+    transition: background-color var(--transition-fast);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &:hover {
+      background-color: var(--color-surface-secondary);
+    }
+  }
+}
+
+.rowNumber {
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.clientName {
+  min-width: 150px;
+
+  font-weight: var(--font-weight-regular);
+  overflow-wrap: anywhere;
+}
+
+.supplier {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+
+  min-width: 180px;
+}
+
+.supplierName {
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.sku {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  overflow-wrap: anywhere;
+}
+
+.quantity {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.numeric {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.lineTotal {
+  font-weight: var(--font-weight-semibold);
+}
+
+.shippingEta {
+  min-width: 120px;
+
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.muted {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.table tbody .pendingRow {
+  background-color: #fffdf7;
+
+  &:hover {
+    background-color: var(--color-warning-light);
+  }
+}
+
+// Mobile product cards
+
+.mobileList {
+  display: none;
+}
+
+.itemCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  min-width: 0;
+  padding: var(--space-4);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.pendingCard {
+  background-color: #fffdf7;
+  border-color: #fde68a;
+}
+
+.itemCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.positionLabel {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.itemField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  min-width: 0;
+}
+
+.fieldLabel {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+}
+
+.mobileClientName {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.supplierBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  padding: var(--space-3);
+
+  background-color: var(--color-surface-secondary);
+  border-radius: var(--radius-md);
+
+  font-size: var(--font-size-sm);
+}
+
+.pendingCard .supplierBox {
+  background-color: var(--color-warning-light);
+}
+
+.itemDetails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+
+  font-size: var(--font-size-sm);
+
+  dd {
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.shippingField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  grid-column: 1 / -1;
+}
+
+.itemCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+
+  padding-top: var(--space-3);
+
+  border-top: 1px solid var(--color-border);
+}
+
+.mobileTotal {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+// Information footer
+
+.footer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+
+  padding: var(--space-4) var(--space-6);
+
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-secondary);
+  border-top: 1px solid var(--color-border);
+
+  font-size: var(--font-size-xs);
+}
+
+.footerIcon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+// Responsive layout
+
+@media (max-width: 1023px) {
+  .tableWrapper {
+    display: none;
+  }
+
+  .mobileList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+
+    padding: 0 var(--space-6) var(--space-6);
+  }
+}
+
+@media (max-width: 767px) {
+  .header {
+    flex-wrap: wrap;
+
+    padding: var(--space-4);
+  }
+
+  .statistics {
+    padding: 0 var(--space-4) var(--space-4);
+  }
+
+  .mobileList {
+    grid-template-columns: 1fr;
+    padding: 0 var(--space-4) var(--space-4);
+  }
+
+  .footer {
+    padding: var(--space-4);
+  }
+}

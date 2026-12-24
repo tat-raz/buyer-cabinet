@@ -9,6 +9,8 @@ import { OrderProgress } from '@/widgets/order-progress';
 
 import styles from './OrderDetailsPage.module.scss';
 
+import { OrderItems } from '@/widgets/order-items';
+
 export function OrderDetailsPage() {
   const [scenario, setScenario] = useState<DemoScenarioId>(DEFAULT_SCENARIO);
 
@@ -33,6 +35,8 @@ export function OrderDetailsPage() {
           <DemoScenario value={scenario} onChange={setScenario} />
 
           <OrderProgress order={order} />
+
+          <OrderItems items={order.items} />
         </div>
       </main>
     </>
