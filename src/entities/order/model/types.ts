@@ -66,4 +66,14 @@ export interface OrderSource {
 
 export interface Order extends OrderSource {
   stage: OrderStage;
+  invoiceAvailability: InvoiceAvailability;
+}
+
+export type DemoScenarioId = 'received' | 'matching' | 'offer_ready' | 'invoice_issued' | 'paid';
+
+export type InvoiceAvailability = 'available' | 'not_issued' | 'demo_unavailable';
+
+export interface DemoScenarioOption {
+  id: DemoScenarioId;
+  label: string;
 }

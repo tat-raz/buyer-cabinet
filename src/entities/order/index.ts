@@ -24,3 +24,7 @@ export {
   getNextAction,
   isOrderTotalFinal,
 } from './model/selectors';
+
+export type { DemoScenarioId, DemoScenarioOption, InvoiceAvailability } from './model/types';
+
+export { DEFAULT_SCENARIO, DEMO_SCENARIOS, createOrderScenario } from './model/scenarios';
